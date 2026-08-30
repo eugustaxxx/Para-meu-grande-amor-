@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8f3154">
+<title>Para o amor da minha vida ❤️</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif}
+body{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  overflow-x:hidden;color:#4a2330;
+  background:
+    radial-gradient(circle at 15% 20%,rgba(255,255,255,.55),transparent 25%),
+    radial-gradient(circle at 85% 10%,rgba(255,255,255,.4),transparent 22%),
+    linear-gradient(135deg,#f7b5c9,#f9dce5 48%,#d889a5);
+}
+.page{
+  width:100%;min-height:100vh;padding:24px 16px;
+  display:flex;align-items:center;justify-content:center;
+}
+.card{
+  width:min(680px,100%);padding:38px 25px;border-radius:32px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(12px);
+  box-shadow:0 24px 70px rgba(78,22,43,.25);
+  border:1px solid rgba(255,255,255,.8);text-align:center;
+}
+.icon{font-size:64px;animation:beat 1.5s infinite}
+h1{font-size:clamp(34px,9vw,58px);line-height:1.05;margin:14px 0 12px}
+.intro{font-family:Arial,sans-serif;color:#875266;font-size:15px;line-height:1.6}
+button{
+  margin-top:27px;border:0;border-radius:999px;padding:16px 30px;
+  background:linear-gradient(135deg,#8f3154,#b94e72);color:#fff;
+  font-size:17px;font-weight:bold;box-shadow:0 10px 25px rgba(143,49,84,.3);
+  cursor:pointer;transition:.2s;
+}
+button:active{transform:scale(.96)}
+.letter{display:none;text-align:left;margin-top:25px;animation:appear .5s ease}
+.paper{
+  background:#fffafc;border-radius:22px;padding:25px 22px;
+  box-shadow:inset 0 0 0 1px #f2d8e1;
+  line-height:1.8;font-size:17px;white-space:pre-line;
+}
+.signature{text-align:center;margin-top:22px;font-size:21px}
+.small{font-family:Arial,sans-serif;text-align:center;color:#9a6174;font-size:12px;margin-top:18px}
+.heart-fall{position:fixed;top:-40px;pointer-events:none;animation:fall linear forwards}
+@keyframes beat{50%{transform:scale(1.1)}}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="card">
+    <div class="icon">❤️</div>
+    <h1>Para o amor da minha vida ❤️</h1>
+    <p class="intro">Eu fiz isso especialmente para você.<br>Tem algumas palavras que eu precisava te dizer.</p>
+
+    <button id="openBtn" onclick="openLetter()">💌 Abrir minha carta</button>
+
+    <section class="letter" id="letter">
+      <div class="paper">Eu sei que hoje sou seu amigo, mas seria mentira dizer que meu coração te vê só assim. A verdade é que eu ainda amo você e ainda me importo muito com tudo que envolve você. Mesmo depois de tudo que aconteceu entre a gente, meu sentimento não simplesmente desapareceu.
+
+Talvez as coisas tenham mudado, mas você continua sendo uma pessoa muito especial pra mim. Eu não quero te pressionar e nem esperar que você sinta o mesmo, só quero que saiba que, mesmo sendo seu amigo, ainda existe muito amor aqui dentro.
+
+Você foi alguém que marcou minha vida de um jeito que eu nunca vou esquecer. Nossas conversas, nossas risadas e todos os momentos que tivemos continuam guardados em mim. E mesmo que hoje a gente esteja em uma fase diferente, eu ainda gosto de ter você por perto.
+
+Eu não sei o que o futuro vai fazer com a gente, mas sei que você sempre vai ter um lugar especial no meu coração. Eu só quero que você seja feliz, esteja comigo ou não. E se algum dia você se perguntar se eu realmente te amei, a resposta sempre vai ser sim. ❤️</div>
+      <div class="signature">Com carinho, de alguém que ainda ama você. ❤️</div>
+      <div class="small">Um presente feito de coração.</div>
+    </section>
+  </main>
+</div>
+<script>
+function openLetter(){
+  document.getElementById('letter').style.display='block';
+  document.getElementById('openBtn').style.display='none';
+  for(let i=0;i<30;i++){
+    const h=document.createElement('div');
+    h.className='heart-fall';
+    h.textContent=['❤️','💗','💕','✨'][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.fontSize=(14+Math.random()*20)+'px';
+    h.style.animationDuration=(3+Math.random()*4)+'s';
+    h.style.animationDelay=(Math.random()*1.5)+'s';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),8000);
+  }
+}
+</script>
+</body>
+</html>
